@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Tableau de bord</title>
+</head>
+<body>
+  <h1>Tableau de bord</h1>
+  <p>Livres disponibles : {{ total_disponibles }}</p>
+  <p>Livres sortis : {{ total_sortis }}</p>
+
+  <h2>Emprunts en cours</h2>
+  <ul>
+    {% for emprunt in sortis %}
+      <li>{{ emprunt.livre }} : {{ emprunt.client }}, depuis le {{ emprunt.date_emprunt }}</li>
+    {% empty %}
+      <li>Aucun livre sorti.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
