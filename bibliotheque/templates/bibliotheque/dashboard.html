@@ -34,9 +34,15 @@
             <td>{{ emprunt.livre }}</td>
             <td>{{ emprunt.client }}</td>
             <td>{{ emprunt.date_emprunt|date:"d/m/Y" }}</td>
+            <td>
+  <form method="post" action="{% url 'retour' emprunt.pk %}">
+    {% csrf_token %}
+    <button class="btn btn-sm btn-success">Rendu</button>
+  </form>
+</td>
           </tr>
         {% empty %}
-          <tr><td colspan="3">Aucun livre sorti.</td></tr>
+          <tr><td colspan="4">Aucun livre sorti.</td></tr>
         {% endfor %}
       </tbody>
     </table>

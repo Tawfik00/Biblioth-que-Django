@@ -1,7 +1,11 @@
-from django.db.models import Sum
-from django.shortcuts import render
-from .models import Commande, Emprunt, Livre
 from django.contrib.auth.decorators import login_required
+from django.db.models import Sum
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.http import require_POST
+
+from .models import Commande, Emprunt, Livre
+
 
 @login_required
 def dashboard(request):
@@ -17,3 +21,12 @@ def dashboard(request):
         "total_commandes": commandes.aggregate(somme=Sum("quantite"))["somme"] or 0,
     }
     return render(request, "bibliotheque/dashboard.html", contexte)
+
+
+@login_required
+@require_POST
+def retour(request, pk):
+    emprunt = get_object_or_404(Emprunt, pk=pk, date_retour__isnull=True)
+    emprunt.date_retour = timezone.localdate()
+    emprunt.save()
+    return redirect("dashboard")

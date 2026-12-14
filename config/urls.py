@@ -22,4 +22,5 @@ from bibliotheque import views
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", views.dashboard, name="dashboard"),
+    path("retour/<int:pk>/", views.retour, name="retour"),
 ]
