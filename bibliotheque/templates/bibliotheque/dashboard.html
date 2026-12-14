@@ -41,4 +41,18 @@
       </tbody>
     </table>
   </div>
+
+    <div class="card mt-4">
+    <div class="card-header">Livres commandés : {{ total_commandes }}</div>
+    <ul class="list-group list-group-flush">
+      {% for commande in commandes %}
+        <li class="list-group-item">
+          {{ commande.livre }} (quantité : {{ commande.quantite }}),
+          commandé le {{ commande.date_commande|date:"d/m/Y" }}
+        </li>
+      {% empty %}
+        <li class="list-group-item">Aucune commande en attente.</li>
+      {% endfor %}
+    </ul>
+  </div>
 {% endblock %}

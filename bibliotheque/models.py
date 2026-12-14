@@ -31,3 +31,13 @@ class Emprunt(models.Model):
 
     def __str__(self):
         return f"{self.livre} → {self.client}"
+
+
+class Commande(models.Model):
+    livre = models.ForeignKey(Livre, on_delete=models.PROTECT)
+    quantite = models.PositiveIntegerField("quantité", default=1)
+    date_commande = models.DateField("date de commande", default=timezone.localdate)
+    date_reception = models.DateField("date de réception", blank=True, null=True)
+
+    def __str__(self):
+        return f"{self.quantite} x {self.livre}"
