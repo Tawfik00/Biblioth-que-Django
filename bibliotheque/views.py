@@ -1,9 +1,9 @@
 from django.db.models import Sum
 from django.shortcuts import render
-
 from .models import Commande, Emprunt, Livre
+from django.contrib.auth.decorators import login_required
 
-
+@login_required
 def dashboard(request):
     sortis = Emprunt.objects.filter(date_retour__isnull=True)
     commandes = Commande.objects.filter(date_reception__isnull=True)
