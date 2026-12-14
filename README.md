@@ -24,6 +24,8 @@ cd Biblioth-que-Django
 python -m venv .venv
 source .venv/Scripts/activate
 pip install -r requirements.txt
+Créer à la racine un fichier `.env` contenant une clé secrète :
+    SECRET_KEY=une-longue-chaine-aleatoire
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
